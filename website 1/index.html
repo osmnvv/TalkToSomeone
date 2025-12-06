@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TalkToSomeone – You Are Not Alone</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top-header">
+    <div class="logo">
+      <svg class="logo-img" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="#22c55e" />
+        <path d="M30 55 Q50 70 70 55" stroke="white" stroke-width="6" fill="none" />
+        <circle cx="38" cy="40" r="6" fill="white" />
+        <circle cx="62" cy="40" r="6" fill="white" />
+      </svg>
+      <span class="logo-text">TalkToSomeone</span>
+    </div>
+
+    <nav class="nav">
+      <a href="#home">Home</a>
+      <a href="#self-check">Self-check</a>
+      <a href="#exercises">Exercises</a>
+      <a href="#tips">Daily tips</a>
+      <a href="#help">Get help</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME SECTION -->
+    <section id="home" class="section hero">
+      <div class="hero-content">
+        <h1>You are not alone.</h1>
+        <p>
+          This website is a quiet space to pause, breathe, and understand your feelings.
+          It cannot replace a professional, but it can be a small step toward feeling better.
+        </p>
+        <button class="primary-btn" onclick="scrollToSection('self-check')">
+          Start with a quick self-check
+        </button>
+
+        <!-- Hero illustration (no file needed, built-in SVG) -->
+        <img
+          class="hero-img"
+          alt="Calm landscape illustration"
+          src="data:image/svg+xml;utf8,
+<svg width='600' height='300' xmlns='http://www.w3.org/2000/svg'>
+<rect width='100%' height='100%' fill='#93c5fd'/>
+<circle cx='500' cy='80' r='40' fill='#fef9c3'/>
+<rect y='200' width='100%' height='120' fill='#86efac'/>
+<rect y='230' width='100%' height='120' fill='#4ade80'/>
+</svg>"
+        />
+      </div>
+    </section>
+
+    <!-- SELF-CHECK SECTION -->
+    <section id="self-check" class="section">
+      <h2>🧠 Quick self-check</h2>
+      <p>
+        Read these questions slowly. There are no right or wrong answers.
+        They are just to help you notice how you feel.
+      </p>
+
+      <ul class="checklist">
+        <li>Do I feel tired even when I sleep enough?</li>
+        <li>Have I lost interest in things I used to enjoy?</li>
+        <li>Do I feel anxious, worried, or on edge most days?</li>
+        <li>Do I often feel lonely, even around other people?</li>
+        <li>Do I have thoughts like “I’m not good enough” very often?</li>
+      </ul>
+
+      <p class="note">
+        If you answered “yes” to several of these, you might be going through a hard time.
+        It’s okay. Many people feel this way. Talking to someone you trust or a professional
+        can really help.
+      </p>
+
+      <div class="card">
+        <h3>Write down how you feel (just for you)</h3>
+        <p>
+          This text stays in your browser only. It is not sent anywhere.
+        </p>
+        <textarea id="feelingsBox" rows="6" placeholder="Type your thoughts here..."></textarea>
+        <div class="buttons-row">
+          <button class="primary-btn" onclick="saveFeelings()">Save</button>
+          <button class="secondary-btn" onclick="clearFeelings()">Clear</button>
+        </div>
+        <p id="saveStatus" class="save-status"></p>
+      </div>
+    </section>
+
+    <!-- EXERCISES SECTION -->
+    <section id="exercises" class="section alt">
+      <h2>🌬 Simple calming exercises</h2>
+
+      <div class="cards-grid">
+        <div class="card">
+          <!-- Breathing illustration (built-in SVG) -->
+          <img
+            class="card-img"
+            alt="Breathing exercise illustration"
+            src="data:image/svg+xml;utf8,
+<svg width='400' height='200' xmlns='http://www.w3.org/2000/svg'>
+<circle cx='100' cy='100' r='40' fill='#60a5fa'/>
+<circle cx='200' cy='100' r='40' fill='#93c5fd'/>
+<circle cx='300' cy='100' r='40' fill='#bfdbfe'/>
+<text x='50%' y='180' font-size='16' fill='#1e3a8a' text-anchor='middle'>
+Breathe In — Hold — Breathe Out
+</text>
+</svg>"
+          />
+
+          <h3>1. 4-7-8 breathing</h3>
+          <ol>
+            <li>Inhale through your nose for 4 seconds.</li>
+            <li>Hold your breath for 7 seconds.</li>
+            <li>Exhale slowly through your mouth for 8 seconds.</li>
+            <li>Repeat 4–5 times.</li>
+          </ol>
+          <button class="secondary-btn" onclick="startBreathing()">Start breathing timer</button>
+          <p id="breathingStatus" class="breathing-status"></p>
+        </div>
+
+        <div class="card">
+          <h3>2. 5-things grounding</h3>
+          <p>Look around and name:</p>
+          <ul>
+            <li>5 things you can see</li>
+            <li>4 things you can touch</li>
+            <li>3 things you can hear</li>
+            <li>2 things you can smell</li>
+            <li>1 thing you can taste</li>
+          </ul>
+          <p class="note">Say them out loud or in your head. It helps bring you back to the present moment.</p>
+        </div>
+
+        <div class="card">
+          <h3>3. Self-kindness phrase</h3>
+          <p>
+            Say to yourself, even if you don’t fully believe it yet:
+          </p>
+          <p class="quote">
+            “I am doing my best with what I have. It’s okay to feel this way. I deserve care.”
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAILY TIPS SECTION -->
+    <section id="tips" class="section">
+      <h2>🌿 Small daily habits that help</h2>
+      <p>Click the button to get a random gentle tip.</p>
+
+      <button class="primary-btn" onclick="showRandomTip()">Give me a tip</button>
+      <p id="tipText" class="tip-text"></p>
+
+      <div class="cards-grid">
+        <div class="card">
+          <h3>Move a little</h3>
+          <p>
+            A short walk, stretching, or even dancing to one song can slightly lift your mood.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Stay connected</h3>
+          <p>
+            Send a simple message: “Hey, how are you?” You don’t have to explain everything.
+            Just staying in touch matters.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Protect your sleep</h3>
+          <p>
+            Try to go to bed at a similar time each night and avoid screens 30 minutes before sleep.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HELP SECTION -->
+    <section id="help" class="section alt">
+      <h2>📞 When to ask for help</h2>
+      <p>
+        If your feelings are overwhelming, last for a long time, or you have thoughts
+        of hurting yourself, please reach out to someone immediately.
+      </p>
+
+      <div class="cards-grid">
+        <div class="card">
+          <h3>Talk to someone you trust</h3>
+          <p>Family member, friend, teacher, colleague – you don’t have to explain it perfectly. Just start with: “I don’t feel okay lately.”</p>
+        </div>
+        <div class="card">
+          <h3>Reach a professional</h3>
+          <p>Psychologists, therapists, counselors, or doctors are trained to help with emotional pain, just like doctors help with physical pain.</p>
+        </div>
+        <div class="card">
+          <h3>Emergency</h3>
+          <p>
+            If you feel at immediate risk of harming yourself or others, please contact your local
+            emergency number or crisis service right away.
+          </p>
+        </div>
+      </div>
+
+      <p class="disclaimer">
+        This website is for information and support only.<br />
+        It is not a substitute for professional diagnosis, treatment, or emergency help.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 TalkToSomeone · Take care of your mind 💛</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
